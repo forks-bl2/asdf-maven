@@ -37,6 +37,7 @@ get_maven() {
 	local major
 	major=$(echo "$version" | cut -d '.' -f 1)
 	local main_url="https://dlcdn.apache.org/maven/maven-$major/$version/binaries/apache-maven-$version-bin.tar.gz"
+    local repo_url="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$version/apache-maven-$version-bin.tar.gz"
 	local archive_url="https://archive.apache.org/dist/maven/maven-$major/$version/binaries/apache-maven-$version-bin.tar.gz"
 	local snapshot_url="https://repository.apache.org/service/local/artifact/maven/redirect?r=snapshots&g=org.apache.maven&a=apache-maven&v=$version&e=tar.gz&c=bin"
 
@@ -49,7 +50,7 @@ get_maven() {
 	fi
 
 	# Attempt to download from the main URL first. If the download fails, try the archive URL.
-	local urls=("$main_url" "$archive_url")
+	local urls=("$main_url" "$repo_url" "$archive_url")
 
         for url in "${urls[@]}"; do
 		if download_file "$url" "$destdir/$version.tar.gz"; then
